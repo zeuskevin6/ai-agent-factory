@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Factory — Complete Technical & Business Reference</title>
+<style>
+  :root {
+    --indigo: #4f46e5;
+    --indigo-dark: #3730a3;
+    --gray-950: #030712;
+    --gray-900: #111827;
+    --gray-800: #1f2937;
+    --gray-600: #4b5563;
+    --gray-400: #9ca3af;
+    --gray-100: #f3f4f6;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --blue: #3b82f6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: white;
+    color: #1f2937;
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* Cover Page */
+  .cover {
+    background: linear-gradient(135deg, #030712 0%, #1e1b4b 50%, #312e81 100%);
+    color: white;
+    padding: 80px 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    page-break-after: always;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: rgba(99,102,241,0.3);
+    border: 1px solid rgba(99,102,241,0.5);
+    color: #a5b4fc;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .cover h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, white, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cover-subtitle {
+    font-size: 20px;
+    color: #a5b4fc;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .cover-meta-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .cover-meta-item .label {
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .cover-meta-item .value {
+    font-size: 15px;
+    color: white;
+    font-weight: 600;
+  }
+
+  .model-attribution {
+    margin-top: 60px;
+    padding: 24px;
+    background: rgba(99,102,241,0.15);
+    border-left: 3px solid #6366f1;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .model-attribution h3 { color: #a5b4fc; font-size: 13px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .model-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .model-row:last-child { border: none; }
+  .model-role { color: #9ca3af; font-size: 13px; }
+  .model-name { color: white; font-size: 13px; font-weight: 600; }
+
+  /* Content */
+  .content { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    margin: 48px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  h2:first-child { margin-top: 0; }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 32px 0 12px;
+  }
+
+  h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+    margin: 20px 0 8px;
+  }
+
+  p { margin-bottom: 14px; color: #374151; }
+
+  /* Section headers */
+  .section-number {
+    display: inline-block;
+    background: var(--indigo);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 32px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+
+  /* Status badges */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-yellow { background: #fef3c7; color: #92400e; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: #111827;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--indigo);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+  }
+
+  .card p { font-size: 13px; margin: 0; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+
+  th {
+    background: #f3f4f6;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    color: #4b5563;
+    vertical-align: top;
+  }
+
+  tr:hover td { background: #fafafa; }
+
+  /* Code */
+  code {
+    background: #f3f4f6;
+    color: #4338ca;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+  }
+
+  pre {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 16px 0;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  /* Architecture diagram */
+  .arch-diagram {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 28px;
+    border-radius: 12px;
+    font-family: monospace;
+    font-size: 11.5px;
+    line-height: 1.8;
+    margin: 20px 0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Status table */
+  .status-table td:first-child { font-weight: 500; color: #111827; }
+
+  /* Timeline */
+  .timeline { margin: 20px 0; }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-left: 2px solid #e5e7eb;
+    padding-left: 24px;
+    margin-left: 16px;
+    position: relative;
+  }
+
+  .timeline-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    position: absolute;
+    left: -8px;
+    top: 20px;
+  }
+
+  .timeline-dot.done { background: var(--green); }
+  .timeline-dot.next { background: var(--indigo); }
+  .timeline-dot.future { background: #d1d5db; }
+
+  .timeline-content { flex: 1; }
+  .timeline-phase { font-weight: 700; font-size: 14px; color: #111827; }
+  .timeline-desc { font-size: 13px; color: #6b7280; margin-top: 4px; }
+
+  /* Warning/info boxes */
+  .box {
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  .box-info { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .box-warning { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .box-success { background: #f0fdf4; border-left: 4px solid #10b981; }
+  .box-danger { background: #fef2f2; border-left: 4px solid #ef4444; }
+
+  .box strong { color: #111827; }
+
+  /* Checklist */
+  .checklist { list-style: none; margin: 12px 0; }
+  .checklist li {
+    padding: 6px 0;
+    padding-left: 24px;
+    position: relative;
+    font-size: 13px;
+    color: #374151;
+  }
+  .checklist li::before { position: absolute; left: 0; }
+  .checklist li.done::before { content: "✅"; }
+  .checklist li.pending::before { content: "🔲"; }
+  .checklist li.warn::before { content: "⚠️"; }
+
+  /* Print */
+  @media print {
+    .cover { page-break-after: always; }
+    h2 { page-break-before: auto; }
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+    pre, .arch-diagram { font-size: 10px; }
+  }
+
+  .page-break { page-break-before: always; }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding: 32px 0;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">Internal Technical Reference · v1.0 · May 2026</div>
+
+  <h1>AI Agent Factory</h1>
+  <div class="cover-subtitle">
+    A Private, Scalable Platform for Deploying AI Voice &amp; Chat Agents<br>
+    for Business Clients — Built to Production-Grade Standards
+  </div>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="label">Architecture Phase</div>
+      <div class="value">Phase 0 Complete — Foundation</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Target Scale</div>
+      <div class="value">10–50 Clients · Year 1</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Deployment Target</div>
+      <div class="value">Vercel + Supabase + Railway</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Voice Platform</div>
+      <div class="value">Vapi (Managed)</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Chat Platform</div>
+      <div class="value">WhatsApp Cloud API</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Automation Engine</div>
+      <div class="value">n8n (Self-hosted)</div>
+    </div>
+  </div>
+
+  <div class="model-attribution">
+    <h3>AI Collaboration Credits</h3>
+    <div class="model-row">
+      <span class="model-role">Architecture & Strategic Planning</span>
+      <span class="model-name">Claude Opus 4.7 (claude-opus-4-7)</span>
+    </div>
+    <div class="model-row">
+      <span class="model-role">Implementation, Coding & Bug Fixes</span>
+      <span class="model-name">Claude Sonnet 4.6 (claude-sonnet-4-6)</span>
+    </div>
+    <div class="model-row">
+      <span class="model-role">Deep Research & Analysis</span>
+      <span class="model-name">Google NotebookLM + Claude Sonnet 4.6</span>
+    </div>
+    <div class="model-row">
+      <span class="model-role">Operator</span>
+      <span class="model-name">virajtechnopreneur@gmail.com</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TABLE OF CONTENTS
+══════════════════════════════════════════════ -->
+<div class="content">
+
+  <h2>Table of Contents</h2>
+  <table>
+    <tr><td>1</td><td>Executive Summary</td></tr>
+    <tr><td>2</td><td>What Was Built — Complete File Inventory</td></tr>
+    <tr><td>3</td><td>System Architecture</td></tr>
+    <tr><td>4</td><td>Tech Stack — Full Justification</td></tr>
+    <tr><td>5</td><td>Production Readiness Assessment</td></tr>
+    <tr><td>6</td><td>Current Capabilities</td></tr>
+    <tr><td>7</td><td>Advanced Capabilities Roadmap (NotebookLM Research)</td></tr>
+    <tr><td>8</td><td>Security Architecture</td></tr>
+    <tr><td>9</td><td>How to Set Up &amp; Deploy</td></tr>
+    <tr><td>10</td><td>How to Onboard a Client</td></tr>
+    <tr><td>11</td><td>Business Model &amp; Pricing Strategy</td></tr>
+    <tr><td>12</td><td>Phased Development Roadmap</td></tr>
+    <tr><td>13</td><td>AI Model Attribution — Planning vs Implementation</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════
+       1. EXECUTIVE SUMMARY
+  ══════════════════════════════════════════ -->
+  <h2><span class="section-number">1</span> Executive Summary</h2>
+
+  <p>The <strong>AI Agent Factory</strong> is a private, internal platform built for a single operator to rapidly design, deploy, and manage AI-powered business agents for multiple SMB clients — without rebuilding from scratch every time.</p>
+
+  <p>Think of it as a <strong>manufacturing operating system for AI agents</strong>. Just as a car factory uses the same chassis for multiple models, this platform uses the same modular infrastructure — templates, tools, knowledge bases, and channel connectors — to produce custom AI agents for dental clinics, law firms, real estate agencies, salons, and any other SMB verticals.</p>
+
+  <div class="box box-success">
+    <strong>Core Value Proposition:</strong> The 11th client takes 1/10th the time of the 1st. Every successful deployment becomes a reusable template. Every prompt improvement compounds across all similar agents.
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">🎯 Primary Goal</div>
+      <p>Onboard a new SMB client and deploy a working AI voice + WhatsApp agent in under 2 hours.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🏗️ Current Status</div>
+      <p>Phase 0 complete — production-grade foundation with multi-tenancy, security, and TypeScript clean.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🚀 First Vertical</div>
+      <p>Dental clinic voice receptionist (Phase 1) — answers calls, books appointments, uses KB, fires n8n events.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Business Model</div>
+      <p>Operator charges clients a monthly fee. Cost is pass-through Vapi minutes + LLM tokens + WhatsApp messages.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       2. WHAT WAS BUILT
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">2</span> What Was Built — Complete File Inventory</h2>
+
+  <table>
+    <tr>
+      <th>File</th>
+      <th>Purpose</th>
+      <th>Status</th>
+    </tr>
+    <tr><td><code>prisma/schema.prisma</code></td><td>Full multi-tenant data model — 12 models, 8 enums, Prisma v7</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>prisma.config.ts</code></td><td>Prisma v7 config — datasource URL for migrations via DIRECT_URL</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>lib/db.ts</code></td><td>Prisma singleton with PrismaPg adapter — Prisma v7 connection pattern</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>lib/tenancy/rls.ts</code></td><td>Supabase service client singleton + workspace client for pgvector</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>lib/tenancy/prisma-workspace.ts</code></td><td><strong>wsDb(workspaceId)</strong> — Prisma $extends that auto-scopes every query to a workspace</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>lib/templates/spec.ts</code></td><td>Zod schema for template JSON spec + assemblePrompt() — single source of truth</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>lib/tools/registry.ts</code></td><td>8 shared tool definitions used by both Vapi and WhatsApp handlers</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>lib/workflows/dispatcher.ts</code></td><td>Typed event → n8n webhook dispatcher with 8s timeout and error handling</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>lib/middleware/rate-limit.ts</code></td><td>Upstash Redis sliding-window rate limiter for all webhook routes</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>lib/monitoring/logger.ts</code></td><td>Structured JSON logger — pretty dev output, JSON in production for log aggregators</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>middleware.ts</code></td><td>Clerk auth middleware — protects all routes, exempts webhooks</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>next.config.ts</code></td><td>Security headers (CSP, HSTS, X-Frame-Options, etc.) + strict mode</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>app/api/webhooks/vapi/route.ts</code></td><td>Vapi event webhook — HMAC-SHA256 verification + rate limiting + logging</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>app/api/webhooks/whatsapp/route.ts</code></td><td>Meta webhook — GET challenge + POST handler with signature verification</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>app/api/health/route.ts</code></td><td>Health check endpoint — DB ping + env validation + latency report</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>app/(dashboard)/layout.tsx</code></td><td>Dashboard shell with Clerk auth guard + sidebar</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>components/dashboard/Sidebar.tsx</code></td><td>Navigation sidebar — 9 sections, active route highlighting</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>app/(dashboard)/workspaces/page.tsx</code></td><td>Workspaces listing page (stub — Phase 1 wires real data)</td><td><span class="badge badge-yellow">Stub</span></td></tr>
+    <tr><td><code>app/(dashboard)/templates/page.tsx</code></td><td>Templates listing page (stub — 4 industry cards displayed)</td><td><span class="badge badge-yellow">Stub</span></td></tr>
+    <tr><td><code>supabase/migrations/001_init_rls.sql</code></td><td>RLS policies for all 12 tables + match_kb_chunks() pgvector function</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>supabase/migrations/002_kb_embeddings.sql</code></td><td>pgvector embedding column + HNSW index on kb_chunks</td><td><span class="badge badge-green">Done</span></td></tr>
+    <tr><td><code>.env.example</code></td><td>All 20+ required environment variables documented with instructions</td><td><span class="badge badge-green">Done</span></td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════
+       3. ARCHITECTURE
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">3</span> System Architecture</h2>
+
+  <div class="arch-diagram">┌─────────────────────────────────────────────────────────────┐
+│              OPERATOR DASHBOARD (Next.js / Vercel)          │
+│   Workspaces · Templates · Agents · KB · Conversations      │
+│   Analytics · Billing · Prompt Editor · n8n Links           │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ Clerk Auth + Server Actions
+┌──────────────────────────▼──────────────────────────────────┐
+│                    PLATFORM CORE (API Routes)               │
+│  ┌─────────────┐ ┌──────────────┐ ┌──────────────────────┐  │
+│  │  Template   │ │  KB Ingest   │ │  Webhook Gateway     │  │
+│  │  Engine     │ │  Pipeline    │ │  Vapi · Meta · n8n   │  │
+│  └─────────────┘ └──────────────┘ └──────────────────────┘  │
+│  ┌─────────────┐ ┌──────────────┐ ┌──────────────────────┐  │
+│  │  wsDb()     │ │  Tool        │ │  Rate Limiter        │  │
+│  │  workspace  │ │  Registry    │ │  + Structured Log    │  │
+│  │  scoping    │ │  (8 tools)   │ │                      │  │
+│  └─────────────┘ └──────────────┘ └──────────────────────┘  │
+└─────────┬────────────────┬──────────────┬─────────┬─────────┘
+          │                │              │         │
+  ┌───────▼──┐  ┌──────────▼──┐  ┌───────▼──┐  ┌──▼──────────┐
+  │ Supabase │  │    Vapi     │  │   Meta   │  │  n8n        │
+  │ Postgres │  │  Voice AI   │  │ WhatsApp │  │  Workflows  │
+  │+pgvector │  │ Assistants  │  │ Cloud API│  │  Calendar   │
+  │  + RLS   │  │ Phone Nums  │  │   WABA   │  │  CRM · SMS  │
+  └──────────┘  │ Tool Hooks  │  └──────────┘  └─────────────┘
+                └─────────────┘
+          │
+  ┌───────▼──────────────────────────┐
+  │         Upstash Redis            │
+  │  Rate Limits · Job Queues        │
+  │  Session Cache · Idempotency     │
+  └──────────────────────────────────┘</div>
+
+  <h3>Data Flow — Incoming Voice Call</h3>
+  <ol style="padding-left:20px; color:#374151; font-size:13px; line-height:2">
+    <li>Client's customer calls the Vapi phone number provisioned for their workspace</li>
+    <li>Vapi routes the call to the AI assistant configured for that agent</li>
+    <li>AI uses <code>search_knowledge</code> tool → platform queries pgvector for KB chunks → returns top-k results to LLM</li>
+    <li>AI uses <code>book_appointment</code> tool → platform records appointment → fires <code>appointment.requested</code> event to n8n webhook</li>
+    <li>n8n creates Google Calendar event, sends confirmation SMS, updates CRM</li>
+    <li>Call transcript + recording stored in <code>conversations</code> + <code>messages</code> tables</li>
+    <li>Operator views full transcript in dashboard with tool call timeline</li>
+  </ol>
+
+  <!-- ══════════════════════════════════════════
+       4. TECH STACK
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">4</span> Tech Stack — Full Justification</h2>
+
+  <table>
+    <tr><th>Layer</th><th>Choice</th><th>Why this over alternatives</th></tr>
+    <tr><td><strong>Framework</strong></td><td>Next.js 16.2 (App Router)</td><td>Server components + server actions eliminate a separate API layer. One repo, one deploy.</td></tr>
+    <tr><td><strong>Auth</strong></td><td>Clerk v7</td><td>Managed auth with org/workspace support out of the box. Webhook sync with DB. No auth server to maintain.</td></tr>
+    <tr><td><strong>Database</strong></td><td>Supabase Postgres + pgvector</td><td>One database for relational + vector storage. No separate vector DB = no extra cost, no sync bugs.</td></tr>
+    <tr><td><strong>ORM</strong></td><td>Prisma v7</td><td>Type-safe queries, auto-migrations, $extends for workspace scoping. Best TypeScript ergonomics.</td></tr>
+    <tr><td><strong>DB Connection</strong></td><td>PrismaPg adapter + pg</td><td>Prisma v7 requires adapter pattern. PgBouncer pooling via DATABASE_URL, direct via DIRECT_URL for migrations.</td></tr>
+    <tr><td><strong>Tenancy</strong></td><td>wsDb() Prisma extension</td><td>Auto-injects workspaceId on every read/write. Prevents cross-tenant leaks without per-query WHERE clauses.</td></tr>
+    <tr><td><strong>Voice AI</strong></td><td>Vapi</td><td>Handles telephony + STT + TTS + barge-in + latency. 1 day to ship vs 3 months to build equivalent custom stack.</td></tr>
+    <tr><td><strong>Chat</strong></td><td>Meta WhatsApp Cloud API</td><td>Official API, dominant in SMB markets (especially India). No unofficial methods.</td></tr>
+    <tr><td><strong>LLM</strong></td><td>OpenAI + Anthropic (per template)</td><td>Avoid vendor lock-in. Route GPT-4o for voice (low latency), Claude for complex reasoning tasks.</td></tr>
+    <tr><td><strong>Embeddings</strong></td><td>OpenAI text-embedding-3-small</td><td>1536 dimensions, $0.02/1M tokens. Sufficient accuracy for SMB knowledge bases under 100k chunks.</td></tr>
+    <tr><td><strong>Workflows</strong></td><td>n8n (self-hosted)</td><td>400+ integrations, visual editor. Platform fires events, n8n owns business logic. Hard boundary prevents scope creep.</td></tr>
+    <tr><td><strong>Queue</strong></td><td>Upstash Redis</td><td>Serverless-compatible. Used for rate limiting, KB ingestion jobs, idempotency keys.</td></tr>
+    <tr><td><strong>Hosting</strong></td><td>Vercel + Supabase + Railway</td><td>Managed infra = zero ops. Vercel for Next.js, Supabase for DB, Railway for n8n.</td></tr>
+    <tr><td><strong>Billing</strong></td><td>Stripe</td><td>Standard. Subscription + metered usage. Per-client cost tracking from day 1.</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════
+       5. PRODUCTION READINESS
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">5</span> Production Readiness Assessment</h2>
+
+  <div class="box box-info">
+    <strong>Honest Assessment:</strong> The AI Agent Factory is <strong>production-architected but not yet production-implemented</strong>. The foundation (Phase 0) is solid, secure, and type-clean. The application logic (Phases 1–5) is not yet built. Calling it "production-ready" would be inaccurate — calling the foundation "enterprise-grade" is accurate.
+  </div>
+
+  <h3>What IS Production-Grade Right Now</h3>
+  <ul class="checklist">
+    <li class="done">Multi-tenancy with Prisma workspace scoping (wsDb) — no cross-tenant leaks</li>
+    <li class="done">Webhook security — HMAC-SHA256 verification, safe buffer comparison, production hard-fail on missing secrets</li>
+    <li class="done">Security headers — CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy</li>
+    <li class="done">Rate limiting — Upstash Redis sliding window on all webhook endpoints</li>
+    <li class="done">Structured logging — JSON in production, pretty in dev, ready for Axiom/Better Stack</li>
+    <li class="done">Health check endpoint — DB connectivity + env var validation</li>
+    <li class="done">Prisma v7 compatibility — correct adapter pattern, no deprecated API usage</li>
+    <li class="done">TypeScript strict mode — zero type errors across entire codebase</li>
+    <li class="done">Clerk auth — all dashboard routes protected, webhooks exempted</li>
+    <li class="done">Supabase RLS — policies defined for all 12 tables (active once user-level JWT used)</li>
+    <li class="done">Template spec — Zod-validated, deterministic prompt assembly</li>
+    <li class="done">Tool registry — 8 tools defined, shared across voice and chat channels</li>
+    <li class="done">Data model — comprehensive schema covering all features through Phase 5</li>
+  </ul>
+
+  <h3>What Is NOT Yet Built (Phase 1–5)</h3>
+  <ul class="checklist">
+    <li class="pending">Vapi assistant provisioning (create/update assistants via API)</li>
+    <li class="pending">KB ingestion pipeline (PDF/DOCX/URL → chunk → embed → pgvector)</li>
+    <li class="pending">WhatsApp message routing (workspace lookup by phone number ID)</li>
+    <li class="pending">Real conversation persistence (Vapi events → DB rows)</li>
+    <li class="pending">n8n event dispatching (dispatcher exists, not yet called)</li>
+    <li class="pending">Dashboard data (all pages are UI stubs with no real data)</li>
+    <li class="pending">Workspace CRUD (create/edit/delete workspaces)</li>
+    <li class="pending">Agent builder UI (template selection → business fields → deploy)</li>
+    <li class="pending">Conversation viewer (transcripts + recording playback)</li>
+    <li class="pending">Billing meters (Stripe usage reporting)</li>
+    <li class="pending">Analytics dashboard</li>
+  </ul>
+
+  <!-- ══════════════════════════════════════════
+       6. CURRENT CAPABILITIES
+  ══════════════════════════════════════════ -->
+  <h2><span class="section-number">6</span> Current Capabilities</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">🔐 Security Layer</div>
+      <p>HMAC-SHA256 webhook verification for both Vapi and Meta. Rate limiting via Redis. 7 security headers. Production env guard.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🏢 Multi-Tenancy</div>
+      <p>Complete workspace isolation via Prisma $extends. Every query auto-scoped. No manual WHERE clauses needed.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📐 Template Engine</div>
+      <p>Zod-validated JSON spec. Deterministic prompt assembly from blocks + business identity. Template versioning built into schema.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🛠️ Tool Registry</div>
+      <p>8 tools defined with full JSON Schema: KB search, availability, booking, reschedule, cancel, transfer, lead capture, summary.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">⚡ Workflow Bridge</div>
+      <p>Typed event dispatcher to n8n with 8 event types. 8s timeout, non-blocking, fail-open architecture.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Monitoring</div>
+      <p>Structured JSON logger. Health endpoint checks DB latency + env vars. Ready for Axiom/Better Stack integration.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🔄 Auth Flow</div>
+      <p>Clerk-protected dashboard. All routes require auth except /api/webhooks/*. Sign-in/Sign-up pages wired.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🗄️ Database</div>
+      <p>Full Postgres schema with 12 models, CASCADE deletes, indexes on hot query paths, pgvector HNSW index.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       7. ADVANCED CAPABILITIES ROADMAP
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">7</span> Advanced Capabilities Roadmap</h2>
+  <p><em>Research conducted via Google NotebookLM deep research on production AI agent platforms (2024–2026)</em></p>
+
+  <div class="box box-info">NotebookLM analyzed our architecture plan against current best-in-class AI agent platforms and identified 7 enterprise-grade capabilities that would differentiate this factory from competitors.</div>
+
+  <h3>1. Cross-Channel Contextual Memory (High Impact)</h3>
+  <p>Currently: session state is per-conversation. A customer who calls on Monday and WhatsApps on Friday is treated as a stranger. Enterprise-grade: a <strong>unified user profile</strong> table linking Vapi caller IDs with Meta WhatsApp IDs, storing interaction history. The agent would say: <em>"Hi [Name], following up on our call about the dental cleaning — want to book now?"</em></p>
+  <p><strong>Implementation:</strong> Add <code>CustomerProfile</code> model with phone/email as identity anchors. Link to <code>Conversation</code> rows across channels.</p>
+
+  <h3>2. Real-Time Sentiment &amp; Escalation Triggers (High Impact)</h3>
+  <p>LLM-based sentiment monitor running alongside conversations. If sentiment score drops below threshold (customer frustrated), fires <code>emergency.human_needed</code> event via the workflow dispatcher to n8n, which alerts a staff member via Slack or SMS within seconds.</p>
+  <p><strong>Implementation:</strong> Add sentiment scoring in the Vapi tool webhook handler. 3 additional lines in <code>lib/workflows/dispatcher.ts</code>.</p>
+
+  <h3>3. Deep CRM Bi-Directional Sync (High Impact)</h3>
+  <p>Move from "push lead to CRM" to "query CRM during call." Templates for dental clinics could integrate with Dentrix, law firms with Clio. The agent knows: <em>"I see you've been a client since 2022 — your last appointment was March."</em> This turns the agent from a generic receptionist into a fully informed account executive.</p>
+  <p><strong>Implementation:</strong> Add CRM adapter pattern in <code>lib/tools/</code> that n8n feeds via webhook response.</p>
+
+  <h3>4. Multi-Language &amp; Dialect Auto-Detection (Medium Impact)</h3>
+  <p>Auto-detect caller/sender language and dynamically switch system prompt. Template spec already has <code>language_pack</code> placeholder. Vapi supports 20+ languages natively. Deploy the same dental template in English, Hindi, and Spanish with zero code change.</p>
+  <p><strong>Implementation:</strong> Add <code>languagePacks</code> to <code>TemplateSpecSchema</code>. Pass detected language to Vapi assistant config on provisioning.</p>
+
+  <h3>5. Automated Guardrails &amp; Compliance Logging (Critical for Law/Medical)</h3>
+  <p>A guardrail layer that intercepts agent responses against "Business Rules" before delivery. Rules like: <em>"Never promise a specific legal outcome"</em> or <em>"Never give medical advice — always defer to a doctor."</em> Required for risk-averse enterprise clients in legal and healthcare.</p>
+  <p><strong>Implementation:</strong> Add <code>guardrailRules</code> array to template spec. Run compliance check in the tool webhook handler before returning tool result to agent.</p>
+
+  <h3>6. Proactive Outbound Re-Engagement (Revenue Driver)</h3>
+  <p>Use <code>lead.captured</code> events to trigger proactive WhatsApp follow-ups or outbound Vapi calls 24 hours later if no booking was made. Transforms the factory from inbound-only to a full sales cycle assistant. This single feature can increase booking conversion by 30–50%.</p>
+  <p><strong>Implementation:</strong> n8n workflow triggered on <code>lead.captured</code> with a 24h delay node → Vapi outbound call or WhatsApp nudge.</p>
+
+  <h3>7. Granular Unit-Economic Analytics (ROI Visibility)</h3>
+  <p>Show clients: <em>"Your AI agent cost $50 this month (Vapi minutes + LLM tokens) but saved 20 hours of staff time and captured $2,000 in appointments booked."</em> This turns the factory from a cost center into a verifiable profit center — and justifies premium pricing.</p>
+  <p><strong>Implementation:</strong> Extend <code>billing_meters</code> with <code>conversions</code> and <code>estimated_staff_hours_saved</code>. Display in analytics dashboard.</p>
+
+  <!-- ══════════════════════════════════════════
+       8. SECURITY ARCHITECTURE
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">8</span> Security Architecture</h2>
+
+  <table>
+    <tr><th>Layer</th><th>Mechanism</th><th>Implementation</th></tr>
+    <tr><td><strong>Auth</strong></td><td>Clerk JWT</td><td>All dashboard routes protected by middleware. Server-side auth() call in layout.</td></tr>
+    <tr><td><strong>Webhook Auth</strong></td><td>HMAC-SHA256</td><td>Vapi: x-vapi-signature header. Meta: x-hub-signature-256. Safe buffer comparison (timingSafeEqual).</td></tr>
+    <tr><td><strong>Rate Limiting</strong></td><td>Upstash Redis sliding window</td><td>200 req/min on Vapi endpoint. 500 req/min on WhatsApp endpoint. Per-IP per-route isolation.</td></tr>
+    <tr><td><strong>Tenant Isolation</strong></td><td>Prisma $extends</td><td>wsDb() auto-injects workspaceId on all reads, writes, and mutations. Cross-tenant queries are structurally impossible.</td></tr>
+    <tr><td><strong>DB RLS</strong></td><td>Supabase Row Level Security</td><td>12 RLS policies. Defence-in-depth layer for any direct Supabase access.</td></tr>
+    <tr><td><strong>Transport</strong></td><td>HSTS</td><td>max-age=63072000; includeSubDomains; preload — forces HTTPS.</td></tr>
+    <tr><td><strong>XSS</strong></td><td>Content Security Policy</td><td>Strict CSP blocking unauthorized scripts. Only Clerk and Supabase origins allowed.</td></tr>
+    <tr><td><strong>Clickjacking</strong></td><td>X-Frame-Options</td><td>SAMEORIGIN — prevents embedding in iframes.</td></tr>
+    <tr><td><strong>Secrets</strong></td><td>Environment variables</td><td>No secrets in code. .env.local excluded from git. Service role key never exposed to client.</td></tr>
+    <tr><td><strong>Input Validation</strong></td><td>Zod</td><td>All template specs, business fields, and tool parameters validated against Zod schemas before processing.</td></tr>
+    <tr><td><strong>Production Guards</strong></td><td>NODE_ENV checks</td><td>Both webhook handlers hard-reject all requests if secrets are missing in production.</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════
+       9. HOW TO SET UP & DEPLOY
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">9</span> How to Set Up &amp; Deploy</h2>
+
+  <h3>Step 1 — Prerequisites</h3>
+  <ul style="padding-left:20px; line-height:2; font-size:13px; color:#374151">
+    <li>Node.js 20+</li>
+    <li>Supabase project (free tier works for dev)</li>
+    <li>Clerk application (free tier)</li>
+    <li>Vapi account (pay-per-minute)</li>
+    <li>Meta Developer account + WhatsApp Business app</li>
+    <li>Upstash Redis database (free tier)</li>
+    <li>Vercel account (free tier)</li>
+    <li>n8n instance on Railway (from $5/mo)</li>
+  </ul>
+
+  <h3>Step 2 — Local Setup</h3>
+  <pre>git clone &lt;your-repo&gt;
+cd "AI agent building factory"
+npm install
+cp .env.example .env.local
+# Fill in all values in .env.local</pre>
+
+  <h3>Step 3 — Database Setup</h3>
+  <pre># Run Prisma migrations (creates all tables)
+npx prisma migrate dev --name init
+
+# Run Supabase SQL migrations (RLS + pgvector)
+# In Supabase dashboard → SQL Editor:
+# Run: supabase/migrations/001_init_rls.sql
+# Run: supabase/migrations/002_kb_embeddings.sql</pre>
+
+  <h3>Step 4 — Verify Setup</h3>
+  <pre>npm run dev
+# Visit: http://localhost:3000/api/health
+# Expected: { "status": "ok", "checks": { "database": { "ok": true } } }</pre>
+
+  <h3>Step 5 — Deploy to Vercel</h3>
+  <pre># Push to GitHub
+git push origin main
+
+# Connect to Vercel → Import Project
+# Add all env vars from .env.example to Vercel dashboard
+# Deploy → Visit production URL</pre>
+
+  <h3>Step 6 — Configure Webhooks</h3>
+  <table>
+    <tr><th>Service</th><th>Webhook URL</th><th>Secret Env Var</th></tr>
+    <tr><td>Vapi</td><td><code>https://your-app.vercel.app/api/webhooks/vapi</code></td><td>VAPI_WEBHOOK_SECRET</td></tr>
+    <tr><td>Meta WhatsApp</td><td><code>https://your-app.vercel.app/api/webhooks/whatsapp</code></td><td>META_APP_SECRET + META_WEBHOOK_VERIFY_TOKEN</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════
+       10. HOW TO ONBOARD A CLIENT
+  ══════════════════════════════════════════ -->
+  <h2><span class="section-number">10</span> How to Onboard a Client (Target: &lt;2 Hours)</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 1 — Create Workspace (5 min)</div>
+        <div class="timeline-desc">Dashboard → Workspaces → New. Enter client name, industry, plan. Workspace ID auto-generated.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 2 — Pick Industry Template (2 min)</div>
+        <div class="timeline-desc">Select "Dental Clinic" → system pre-fills all prompt blocks, tools, KB seed docs, and business fields form.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 3 — Fill Business Identity (10 min)</div>
+        <div class="timeline-desc">Complete the auto-generated form: clinic name, hours, doctors, services, emergency transfer number.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 4 — Upload Knowledge Base (20 min)</div>
+        <div class="timeline-desc">Drag-drop PDFs (services menu, FAQ doc, insurance guide). Auto-chunked, embedded, and indexed into pgvector.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 5 — Provision Voice Channel (10 min)</div>
+        <div class="timeline-desc">Purchase or import Vapi phone number. Platform creates the assistant with assembled prompt + tools automatically.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 6 — Connect WhatsApp (1–3 days Meta verification)</div>
+        <div class="timeline-desc">Register Meta WhatsApp Business number. Platform registers webhook for that phone number ID. Can be done async.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 7 — Link n8n Workspace (5 min)</div>
+        <div class="timeline-desc">Paste n8n webhook URL into workspace settings. Test by triggering a synthetic booking event.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 8 — Test in Sandbox (15 min)</div>
+        <div class="timeline-desc">Place a test call. Send a test WhatsApp message. Verify KB answers, booking flow, n8n calendar event creation.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot next"></div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Step 9 — Go Live (1 click)</div>
+        <div class="timeline-desc">Toggle agent status from DRAFT → ACTIVE. Client's number is now handled by the AI agent.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       11. BUSINESS MODEL
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">11</span> Business Model &amp; Pricing Strategy</h2>
+
+  <h3>Operator Cost Structure</h3>
+  <table>
+    <tr><th>Item</th><th>Approx Cost</th><th>Notes</th></tr>
+    <tr><td>Vapi voice minutes</td><td>$0.05–0.10/min</td><td>Varies by LLM + TTS provider choice</td></tr>
+    <tr><td>OpenAI GPT-4o (LLM)</td><td>~$0.01/conversation</td><td>~2,000 tokens avg per call</td></tr>
+    <tr><td>OpenAI embeddings</td><td>~$0.001/KB ingest</td><td>text-embedding-3-small</td></tr>
+    <tr><td>WhatsApp messages</td><td>~$0.005–0.08/msg</td><td>Varies by country, Meta pricing</td></tr>
+    <tr><td>Supabase</td><td>$25/mo (Pro)</td><td>Covers 10–50 clients easily</td></tr>
+    <tr><td>Vercel</td><td>$20/mo (Pro)</td><td>Needed for serverless function limits</td></tr>
+    <tr><td>n8n (Railway)</td><td>$10–20/mo</td><td>Self-hosted, no per-execution cost</td></tr>
+    <tr><td>Upstash Redis</td><td>$0–10/mo</td><td>Pay per 100k commands</td></tr>
+  </table>
+
+  <h3>Recommended Client Pricing</h3>
+  <table>
+    <tr><th>Tier</th><th>Monthly Price</th><th>Includes</th></tr>
+    <tr><td><strong>Starter</strong></td><td>$299/mo</td><td>1 agent, voice only, 200 minutes, basic KB (10 docs)</td></tr>
+    <tr><td><strong>Growth</strong></td><td>$599/mo</td><td>1 agent, voice + WhatsApp, 500 minutes, unlimited KB</td></tr>
+    <tr><td><strong>Professional</strong></td><td>$999/mo</td><td>3 agents, all channels, 1,500 minutes, priority support, analytics</td></tr>
+    <tr><td><strong>Enterprise</strong></td><td>Custom</td><td>Unlimited agents, custom integrations, SLA, dedicated n8n</td></tr>
+  </table>
+
+  <div class="box box-success">
+    <strong>Unit Economics at 10 clients (Growth tier):</strong> $5,990 MRR. Estimated COGS: ~$800 (Vapi + LLM + infra). Gross margin: ~87%. At 30 clients: ~$18,000 MRR, ~$2,500 COGS, ~86% margin.
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       12. PHASED ROADMAP
+  ══════════════════════════════════════════ -->
+  <h2><span class="section-number">12</span> Phased Development Roadmap</h2>
+
+  <table>
+    <tr><th>Phase</th><th>Timeline</th><th>Deliverable</th><th>Status</th></tr>
+    <tr><td><strong>Phase 0 — Foundation</strong></td><td>Week 1</td><td>Next.js scaffold, Prisma v7, Clerk, Supabase, security, rate limiting, logging, TypeScript clean</td><td><span class="badge badge-green">Complete</span></td></tr>
+    <tr><td><strong>Phase 1 — First Vertical</strong></td><td>Weeks 2–3</td><td>Dental clinic voice agent: KB ingestion, Vapi provisioning, 3 tools, conversation viewer, n8n booking workflow, real client deployment</td><td><span class="badge badge-blue">Next</span></td></tr>
+    <tr><td><strong>Phase 2 — WhatsApp Channel</strong></td><td>Week 4</td><td>WhatsApp message router, session state, shared tool registry, same dental template on chat</td><td><span class="badge badge-purple">Planned</span></td></tr>
+    <tr><td><strong>Phase 3 — Template System</strong></td><td>Weeks 5–7</td><td>Salon/Spa, Law Firm, Real Estate templates. Clone agent UI. Promote to template. Prompt versioning.</td><td><span class="badge badge-purple">Planned</span></td></tr>
+    <tr><td><strong>Phase 4 — Operator Polish</strong></td><td>Weeks 8–9</td><td>Analytics dashboard, billing meters, Stripe reporting, webhook failure alerts, health monitoring</td><td><span class="badge badge-purple">Planned</span></td></tr>
+    <tr><td><strong>Phase 5 — Scale</strong></td><td>Post-MVP</td><td>Per-workspace n8n auth, bulk re-embed, cost dashboard, cross-channel memory, sentiment escalation</td><td><span class="badge badge-purple">Future</span></td></tr>
+    <tr><td><strong>Phase 6 — Enterprise</strong></td><td>Year 2</td><td>CRM deep-link, multi-language, guardrails, outbound campaigns, white-label</td><td><span class="badge badge-purple">Future</span></td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════
+       13. MODEL ATTRIBUTION
+  ══════════════════════════════════════════ -->
+  <h2 class="page-break"><span class="section-number">13</span> AI Model Attribution</h2>
+
+  <p>This entire project — from initial planning to code implementation to deep research — was built collaboratively using Anthropic's Claude AI models via Claude Code (the CLI agent). Here is the exact attribution:</p>
+
+  <table>
+    <tr><th>Task</th><th>Model</th><th>Model ID</th></tr>
+    <tr>
+      <td><strong>Architecture &amp; Strategic Planning</strong><br><small>Full system design, multi-tenant architecture, tech stack selection, phased roadmap, component decomposition, data model design</small></td>
+      <td>Claude Opus 4.7</td>
+      <td><code>claude-opus-4-7</code></td>
+    </tr>
+    <tr>
+      <td><strong>Implementation &amp; Coding</strong><br><small>All source files, Prisma schema, lib modules, API routes, dashboard components, security implementations, bug fixes</small></td>
+      <td>Claude Sonnet 4.6</td>
+      <td><code>claude-sonnet-4-6</code></td>
+    </tr>
+    <tr>
+      <td><strong>Code Review &amp; Security Audit</strong><br><small>6-issue security review, RLS bypass identification, webhook crash fix, workspace isolation design</small></td>
+      <td>Claude Sonnet 4.6</td>
+      <td><code>claude-sonnet-4-6</code></td>
+    </tr>
+    <tr>
+      <td><strong>Deep Research &amp; Analysis</strong><br><small>Production readiness assessment, advanced capabilities roadmap, enterprise feature analysis via NotebookLM</small></td>
+      <td>Google NotebookLM + Claude Sonnet 4.6</td>
+      <td><code>claude-sonnet-4-6</code></td>
+    </tr>
+  </table>
+
+  <div class="box box-info">
+    <strong>Why different models?</strong><br>
+    The user explicitly set <code>/model opus</code> before the planning phase, switching to Anthropic's most powerful model (Opus 4.7) for the complex architectural reasoning. After planning was approved, the model was switched back to <code>/model default</code> (Sonnet 4.6) for faster, cost-efficient implementation. This is the recommended workflow: Opus for reasoning-heavy design, Sonnet for execution.
+  </div>
+
+  <div class="box box-success">
+    <strong>Claude Code Platform:</strong> This entire build was executed inside Claude Code — Anthropic's official AI CLI — running as an interactive agent with full file system access, shell execution, browser automation (Chrome DevTools MCP), and tool orchestration. Claude Code is available as a CLI, desktop app (Mac/Windows), web app, and VS Code/JetBrains extension.
+  </div>
+
+  <footer>
+    <p>AI Agent Factory — Complete Technical &amp; Business Reference</p>
+    <p>Generated: May 2026 · Built with Claude Code (Anthropic) · Operator: virajtechnopreneur@gmail.com</p>
+    <p>Planning: Claude Opus 4.7 · Implementation: Claude Sonnet 4.6 · Research: NotebookLM + Claude Sonnet 4.6</p>
+  </footer>
+
+</div>
+</body>
+</html>
